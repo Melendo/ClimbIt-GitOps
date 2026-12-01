@@ -37,7 +37,7 @@ spec:
     spec:
       initContainers:
         - name: db-migrate
-          image: "{{ .Values.image.backendRepo }}:{{ .Values.image.tag }}"
+          image: "{{ .Values.image.backendRepo }}:{{ .Values.image.backendTag | default .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           command: ["npm", "run", "db:migrate"]
           envFrom:
@@ -47,7 +47,7 @@ spec:
                 name: climbit-secrets
       containers:
         - name: backend
-          image: "{{ .Values.image.backendRepo }}:{{ .Values.image.tag }}"
+          image: "{{ .Values.image.backendRepo }}:{{ .Values.image.backendTag | default .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
             - containerPort: 3000
@@ -58,7 +58,7 @@ spec:
                 name: climbit-secrets
           volumeMounts:
             - name: uploads-storage
-              mountPath: /app/backend/uploads
+              mountPath: /app/uploads
           readinessProbe:
             tcpSocket:
               port: 3000
